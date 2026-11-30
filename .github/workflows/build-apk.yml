@@ -9,14 +9,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter 3.47.9
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android licenses
+        run: yes | flutter doctor --android-licenses
+
       - name: Install Flet
         run: pip install flet
+
       - name: Build APK
-        run: flet build apk --verbose
+        run: |
+          echo y | flet build apk --verbose
         working-directory: timer_app
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
