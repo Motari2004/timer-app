@@ -56,8 +56,15 @@ jobs:
             sleep 60
           done
 
+      - name: Find APK
+        run: |
+          echo "=== Looking for APK ==="
+          find timer_app/build -name "*.apk" -type f
+          ls -R timer_app/build/apk || true
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: timer-apk
-          path: timer_app/build/apk/release/*.apk
+          path: timer_app/build/**/*.apk
+          if-no-files-found: error
