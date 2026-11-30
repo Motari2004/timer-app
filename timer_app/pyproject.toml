@@ -1,0 +1,11 @@
+[project]
+name = "sosiot-timer"
+version = "1.0.0"
+description = "Sosiot Timer - Real Timer App"
+requires-python = ">=3.9"
+dependencies = ["flet"]
+
+[tool.flet]
+app-name = "Sosiot Timer"
+app-short-name = "Timer"
+package = "com.sosiot.timer"
