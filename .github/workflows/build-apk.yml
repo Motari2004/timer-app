@@ -34,13 +34,27 @@ jobs:
       - name: Accept Android licenses
         run: yes | flutter doctor --android-licenses || true
 
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Install Flet
         run: pip install flet
 
-      - name: Build APK
-        run: |
-          echo y | flet build apk --verbose
+      - name: Build APK (retry on 429)
         working-directory: timer_app
+        run: |
+          for i in 1 2 3; do
+            echo "=== Attempt $i ==="
+            echo y | flet build apk --verbose && break
+            echo "Build failed, waiting 60s before retry..."
+            sleep 60
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
