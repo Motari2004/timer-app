@@ -51,7 +51,7 @@ jobs:
         run: |
           for i in 1 2 3; do
             echo "=== Attempt $i ==="
-            echo y | flet build apk --verbose --split-per-abi --icon assets/icon.png && break
+            echo y | flet build apk --verbose --split-per-abi && break
             echo "Build failed, waiting 60s before retry..."
             sleep 60
           done
